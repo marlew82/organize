@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Studio - Production Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Content Studio</span>
+            </div>
+
+            <nav class="nav">
+                <div class="nav-section">
+                    <h3 class="nav-title">YouTube Channels</h3>
+                    <ul class="nav-list" id="youtube-nav">
+                        <!-- Dynamic content -->
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3 class="nav-title">Books</h3>
+                    <ul class="nav-list" id="books-nav">
+                        <!-- Dynamic content -->
+                    </ul>
+                    <button class="add-btn" id="add-book-btn">
+                        <span class="add-icon">+</span>
+                        Add New Book
+                    </button>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-value" id="total-projects">0</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="completed-tasks">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <header class="header">
+                <div class="header-left">
+                    <h1 class="page-title" id="current-project-title">Select a Project</h1>
+                    <span class="project-type" id="current-project-type"></span>
+                </div>
+                <div class="header-right">
+                    <div class="progress-ring" id="progress-ring">
+                        <svg viewBox="0 0 36 36">
+                            <path class="progress-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="progress-bar"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                        </svg>
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content" id="content">
+                <!-- Welcome State -->
+                <div class="welcome-state" id="welcome-state">
+                    <div class="welcome-icon">◈</div>
+                    <h2>Welcome to Content Studio</h2>
+                    <p>Select a YouTube channel or book project from the sidebar to start tracking your production workflow.</p>
+                </div>
+
+                <!-- Task List (hidden by default) -->
+                <div class="task-list-container" id="task-list-container" style="display: none;">
+                    <div class="task-list" id="task-list">
+                        <!-- Dynamic tasks -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Book Project</h2>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="book-title">Book Title</label>
+                    <input type="text" id="book-title" placeholder="Enter book title...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="modal-save">Add Book</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Mix Modal -->
+    <div class="modal-overlay" id="mix-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Add New Mix</h2>
+                <button class="modal-close" id="mix-modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="mix-title">Mix Title</label>
+                    <input type="text" id="mix-title" placeholder="Enter mix title...">
+                </div>
+                <div class="form-group">
+                    <label for="mix-channel">Channel</label>
+                    <select id="mix-channel">
+                        <option value="deep-house-1">Deep House #1</option>
+                        <option value="deep-house-2">Deep House #2</option>
+                        <option value="melodic-progressive">Melodic Progressive House</option>
+                        <option value="thai-love-songs">Thai Love Songs</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="mix-modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="mix-modal-save">Add Mix</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
